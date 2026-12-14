@@ -1,3 +1,37 @@
+## 0.2.43 (2026-12-14)
+
+- Chore (#240): добавлен `scripts/check-module-size.mjs` — базовый лимит 800 строк для серверных модулей, пять документированных исключений с жёсткими cap'ами; скрипт входит в `npm test`. Таблица фактических размеров и обоснований добавлена в `docs/design/DESIGN.md` §13.
+- Fix: `engines.dsh` (отсутствовал) и DSH peer-диапазоны получили явный arm `>=0.3.0-alpha.1 <0.4.0-0`; новый `test/core-range.test.mjs` проверяет `0.3.0-rc.1` на default semver.
+- Test: `@deepseek-ai/schemastery` добавлен в devDependencies — без него тесты шли на stub-схеме и падали (#149/#213). Обновлено устаревшее ожидание «prototype.volatile отсутствует»: schemastery 3.18 предоставляет нативный helper.
+- Fix: `defineTool` снова отклоняет не-объектные аргументы (`invalid arguments`), как требует контракт DSH tools (#147).
+- CI: минимальный workflow `ci.yml` (npm ci + npm test + pack:check).
+
+## 0.2.38
+
+## 0.2.42
+
+- Refactor: чистые помощники Projects Hub (`escapeHtml`, `getComponentIcon`) вынесены из тела обработчика в `lib/hub-html.js`; порядок регистрации роутов не менялся (#233).
+
+## 0.2.41
+
+- Refactor: встроенные демо-исходники (`LEGACY_CALC_DEMO_CODE`, `CALC_DEMO_CODE`, `DASH_DEMO_CODE`) вынесены из тела `apply()` в `lib/demo-code.js`. Логика починки демо-сессий и порядок регистрации не менялись (#233).
+
+## 0.2.40
+
+- Refactor: статическая MIME-таблица превью вынесена из тела обработчика в `lib/mime-map.js` (`MIME_TYPES`). Порядок регистрации роутов и замыкания `apply()` не менялись (#233).
+
+## 0.2.39
+
+- Refactor: таблица методов API-роутов и разворачивание конфига вынесены из `lib/index.js` в `lib/api-route-methods.js` и `lib/config-helpers.js`. Порядок регистрации роутов и порядок создания замыканий не менялись — `apply()` остаётся единственной точкой сборки (#233).
+
+### Fixed
+- 19 пустых `catch` устранены в браузерных половинах: 15 в `lib/client.js` и 4 в runtime, внедряемом `lib/sandbox.js`; сбой фонового запроса или телеметрии теперь виден в debug-консоли, а не исчезает (#231).
+- `lib/security.js` сведён к одному пути проверки доверия: удалены неиспользуемые `isTrustedHost`, `rejectUntrustedRequest` и `rejectUntrustedWrite`; единственный вход — `getRejectionStatus`/`getWriteRejectionStatus`, `isTrustedRequest`/`isTrustedWriteRequest` остались тонкими обёртками. Правило зафиксировано в `docs/design/DESIGN.md` («Route policy») и в тесте (#234).
+- Для #232 зафиксирована классификация: `console.*` в этом плагине встречается только в браузерных половинах (`lib/client.js`, внедряемый runtime) и в fallback `lib/logger.js`; серверных вызовов нет.
+
+### Tests
+- `test/security_single_path.test.mjs`: удалённые помощники не возвращаются, канонические вердикты fail-closed без сокета, комментарий политики на месте.
+
 ## 0.2.37 (2026-11-13)
 
 ### Fixed
