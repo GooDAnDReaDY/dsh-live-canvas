@@ -1,3 +1,8 @@
+## 0.2.44 (2026-12-19)
+
+- DSH 0.3 Desktop (#242): one-click updater honors the admitted owner Peer from DSH 0.3 WebServer for shell-forwarded requests without Origin/Referer/Sec-Fetch-Site; legacy checks remain.
+- Tests: added Desktop peer cases.
+
 ## 0.2.43 (2026-12-14)
 
 - Chore (#240): добавлен `scripts/check-module-size.mjs` — базовый лимит 800 строк для серверных модулей, пять документированных исключений с жёсткими cap'ами; скрипт входит в `npm test`. Таблица фактических размеров и обоснований добавлена в `docs/design/DESIGN.md` §13.
