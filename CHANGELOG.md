@@ -1,3 +1,8 @@
+## 0.2.45 (2026-12-22)
+
+### Fixed
+- LAN requests are rejected fail-closed when connection.requestRejection is absent (DSH 0.3) (#245).
+
 ## 0.2.44 (2026-12-19)
 
 - DSH 0.3 Desktop (#242): one-click updater honors the admitted owner Peer from DSH 0.3 WebServer for shell-forwarded requests without Origin/Referer/Sec-Fetch-Site; legacy checks remain.
