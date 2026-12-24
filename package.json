@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-live-canvas",
-  "version": "0.2.46",
+  "version": "0.2.47",
   "description": "Interactive in-browser canvas for real-time preview of HTML, React components, SVGs, and diagrams with SSE hot-reload",
   "type": "module",
   "main": "lib/index.js",
@@ -17,12 +17,14 @@
     "LICENSE",
     "README.zh.md",
     "README.ru.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "SECURITY.md"
   ],
   "scripts": {
     "test": "node scripts/check-module-size.mjs && node --import ./test/_setup.mjs --test test/*.test.mjs",
     "pack:check": "node ./scripts/pack-check.mjs",
-    "size:check": "node scripts/check-module-size.mjs"
+    "size:check": "node scripts/check-module-size.mjs",
+    "check:self": "node scripts/dsh-plugin-check.mjs --root ."
   },
   "keywords": [
     "dsh",
@@ -47,7 +49,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/GooDAnDReaDY/dsh-live-canvas.git"
+    "url": "https://github.com/GooDAnDReaDY/dsh-live-canvas.git"
   },
   "homepage": "https://github.com/GooDAnDReaDY/dsh-live-canvas#readme",
   "bugs": {
